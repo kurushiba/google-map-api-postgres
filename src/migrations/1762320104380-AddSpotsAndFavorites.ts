@@ -14,8 +14,8 @@ export class AddSpotsAndFavorites1762320104380 implements MigrationInterface {
         "description" varchar,
         "image_url" varchar,
         "address" varchar,
-        "createdAt" datetime NOT NULL DEFAULT (datetime('now')),
-        "updatedAt" datetime NOT NULL DEFAULT (datetime('now'))
+        "createdAt" TIMESTAMP NOT NULL DEFAULT NOW(),
+        "updatedAt" TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
 
@@ -24,7 +24,7 @@ export class AddSpotsAndFavorites1762320104380 implements MigrationInterface {
         "id" varchar PRIMARY KEY NOT NULL,
         "userId" varchar NOT NULL,
         "spotId" varchar NOT NULL,
-        "createdAt" datetime NOT NULL DEFAULT (datetime('now')),
+        "createdAt" TIMESTAMP NOT NULL DEFAULT NOW(),
         CONSTRAINT "FK_favorite_user" FOREIGN KEY ("userId") REFERENCES "user" ("id") ON DELETE CASCADE,
         CONSTRAINT "FK_favorite_spot" FOREIGN KEY ("spotId") REFERENCES "spot" ("id") ON DELETE CASCADE
       )
