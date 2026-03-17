@@ -3,3 +3,4 @@ trello-clone.sqlite
 uploads/*
 data/*
 dist/*
+.claude/*
