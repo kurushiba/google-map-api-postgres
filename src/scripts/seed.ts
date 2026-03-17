@@ -1,4 +1,5 @@
 import { DataSource } from 'typeorm';
+import { v4 as uuidv4 } from 'uuid';
 import datasource from '../datasource';
 import { Spot } from '../modules/spots/spot.entity';
 
@@ -751,7 +752,8 @@ export async function runSeed(ds: DataSource) {
     return;
   }
 
-  await spotRepository.save(seedSpots);
+  const spotsWithIds = seedSpots.map(spot => ({ ...spot, id: uuidv4() }));
+  await spotRepository.save(spotsWithIds);
   console.log(`✓ シードデータを投入しました（${seedSpots.length}件）`);
 }
 
